@@ -5,7 +5,20 @@ const doc = {
     title: 'My Swagger',
     description: 'Setup Swagger Project'
   },
-  host: 'localhost:3000'
+  host: 'localhost:3000',
+  tags: [
+    {
+      name: 'Admin',
+      description: 'Admin operations'
+    },
+  ],
+  securityDefinitions: {
+    bearerAuth: {
+      type: 'apiKey',
+      name: 'Authorization',
+      in: 'header'
+    }
+  }
 };
 
 const outputFile = './src/swagger-output.json';
